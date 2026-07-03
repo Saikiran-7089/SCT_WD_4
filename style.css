@@ -1,0 +1,488 @@
+/* Royal Purple Glassmorphic Design Variables */
+:root {
+    --bg-dark: #06050a;
+    --bg-card: rgba(15, 14, 24, 0.85);
+    --border-glass: rgba(255, 255, 255, 0.05);
+    
+    /* Neon Accents */
+    --neon-purple: #8b5cf6;
+    --neon-purple-glow: rgba(139, 92, 246, 0.35);
+    --neon-emerald: #10b981;
+    --neon-amber: #f59e0b;
+    --neon-coral: #ef4444;
+    
+    /* Category specific colors */
+    --color-personal: #c084fc;
+    --color-work: #60a5fa;
+    --color-shopping: #f472b6;
+    --color-urgent: #fb7185;
+
+    /* Text Colors */
+    --text-primary: #ffffff;
+    --text-muted: #7b7791;
+    
+    /* Transitions */
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-fast: all 0.2s ease;
+}
+
+/* Global Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    /* Neon ambient purple glows */
+    background: radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.08) 0%, rgba(0, 0, 0, 0) 50%),
+                radial-gradient(circle at 90% 80%, rgba(244, 114, 182, 0.04) 0%, rgba(0, 0, 0, 0) 50%),
+                var(--bg-dark);
+}
+
+/* Layout App Container */
+.app-container {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+/* To-Do Main Card */
+.todo-card {
+    width: 100%;
+    max-width: 540px;
+    background: var(--bg-card);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+    border-radius: 32px;
+    padding: 40px;
+    box-shadow: 
+        0 30px 60px -15px rgba(0, 0, 0, 0.6),
+        0 0 50px -10px rgba(139, 92, 246, 0.04);
+}
+
+/* Card Header stats and title */
+.todo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.brand-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--neon-purple);
+    text-shadow: 0 0 8px var(--neon-purple-glow);
+    display: block;
+    margin-bottom: 4px;
+}
+
+.todo-header h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+}
+
+.stats-badge {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--neon-purple);
+}
+
+/* Task Completion Progress Meter */
+.progress-bar-bg {
+    width: 100%;
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--neon-purple), #a78bfa);
+    border-radius: 10px;
+    transition: var(--transition-smooth);
+}
+
+/* Task Creation Form Styles */
+.todo-form {
+    background-color: rgba(255, 255, 255, 0.015);
+    border: 1px solid var(--border-glass);
+    padding: 24px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-row-main {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.form-row-main input[type="text"] {
+    flex-grow: 1;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    padding: 14px 18px;
+    border-radius: 12px;
+    color: white;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+.form-row-main input[type="text"]:focus {
+    outline: none;
+    border-color: var(--neon-purple);
+    background-color: rgba(139, 92, 246, 0.04);
+}
+
+/* Secondary Inputs row (deadlines and categories) */
+.form-row-sub {
+    display: grid;
+    grid-template-columns: 1.1fr 1.9fr;
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.input-group label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+}
+
+.input-group select,
+.input-group input[type="datetime-local"] {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: white;
+    font-size: 0.85rem;
+    outline: none;
+    transition: var(--transition-smooth);
+    width: 100%;
+}
+
+.input-group select option {
+    background-color: #0f0e18;
+    color: white;
+}
+
+.input-group select:focus,
+.input-group input[type="datetime-local"]:focus {
+    border-color: var(--neon-purple);
+}
+
+/* Primary Form buttons */
+.btn {
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition-smooth);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--neon-purple), #a78bfa);
+    color: var(--text-primary);
+    box-shadow: 0 4px 15px var(--neon-purple-glow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+}
+
+/* Category Filter navigation tabs */
+.filter-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.filter-tabs::-webkit-scrollbar {
+    height: 3px;
+}
+
+.filter-tabs::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.filter-tabs::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+}
+
+.filter-tab {
+    background: none;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: var(--transition-smooth);
+}
+
+.filter-tab:hover {
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+.filter-tab.active {
+    background-color: var(--neon-purple);
+    color: var(--text-primary);
+    box-shadow: 0 4px 12px var(--neon-purple-glow);
+}
+
+/* Task list layout */
+.task-list-wrapper {
+    max-height: 280px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.task-list-wrapper::-webkit-scrollbar {
+    width: 4px;
+}
+
+.task-list-wrapper::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.task-list-wrapper::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+.task-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Task Item */
+.task-item {
+    background-color: rgba(255, 255, 255, 0.015);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: var(--transition-smooth);
+    animation: taskSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes taskSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.task-item:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.025);
+}
+
+/* Circular Custom Checkbox (From Template requirements) */
+.checkbox-container {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
+.custom-checkbox {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.checkbox-container:hover .custom-checkbox {
+    border-color: var(--neon-purple);
+}
+
+.task-item.completed .custom-checkbox {
+    border-color: var(--neon-emerald);
+    background-color: var(--neon-emerald);
+}
+
+/* Checked Checkmark rendering */
+.task-item.completed .custom-checkbox::after {
+    content: '✓';
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--bg-dark);
+}
+
+/* Task Title Text Content */
+.task-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.task-main-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.task-text {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    transition: var(--transition-smooth);
+}
+
+/* Checked strike-through state */
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+    opacity: 0.65;
+}
+
+/* Categories Badges Tags */
+.category-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.category-tag.personal { color: var(--color-personal); border: 1px solid rgba(192, 137, 252, 0.15); }
+.category-tag.work { color: var(--color-work); border: 1px solid rgba(96, 165, 250, 0.15); }
+.category-tag.shopping { color: var(--color-shopping); border: 1px solid rgba(244, 114, 182, 0.15); }
+.category-tag.urgent { color: var(--color-urgent); border: 1px solid rgba(251, 113, 133, 0.15); }
+
+/* Deadline Badges */
+.deadline-tag {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Overdue Badge style */
+.deadline-tag.overdue {
+    color: var(--neon-coral);
+    font-weight: 600;
+    animation: overduePulse 2s infinite ease-in-out;
+}
+
+@keyframes overduePulse {
+    0% { opacity: 0.75; }
+    50% { opacity: 1; text-shadow: 0 0 4px rgba(239, 68, 68, 0.2); }
+    100% { opacity: 0.75; }
+}
+
+/* Inline edit input */
+.edit-input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--neon-purple);
+    color: white;
+    font-size: 0.95rem;
+    padding: 2px 0;
+    outline: none;
+}
+
+/* Edit / Delete Actions Buttons */
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-action {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.btn-action:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.btn-action.edit:hover {
+    color: var(--neon-purple);
+}
+
+.btn-action.delete:hover {
+    color: var(--neon-coral);
+}
+
+/* Responsive formatting */
+@media (max-width: 480px) {
+    .todo-card {
+        padding: 30px 20px;
+    }
+    
+    .form-row-sub {
+        grid-template-columns: 1fr;
+    }
+}

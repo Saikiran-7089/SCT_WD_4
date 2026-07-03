@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Priority Task Manager | SkillCraft Task 04</title>
+    <!-- Google Fonts Integration -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Main To-Do Board Card -->
+        <div class="todo-card">
+            
+            <!-- Card Header Section -->
+            <div class="todo-header">
+                <div>
+                    <span class="brand-tag">Organize & Execute</span>
+                    <h2>TASK MANAGER</h2>
+                </div>
+                <!-- Stats completion counts -->
+                <div class="stats-badge">
+                    <span id="completed-count">0</span>/<span id="total-count">0</span> Done
+                </div>
+            </div>
+
+            <!-- Staggered Progress Meter bar -->
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+
+            <!-- Task Creation Form Grid -->
+            <form id="todo-form" class="todo-form">
+                <div class="form-row-main">
+                    <input type="text" id="task-input" placeholder="Add a new task..." required autocomplete="off">
+                    <button type="submit" class="btn btn-primary" id="add-btn">Add</button>
+                </div>
+                
+                <div class="form-row-sub">
+                    <!-- Category Select drop-down -->
+                    <div class="input-group">
+                        <label for="category-select">List/Category</label>
+                        <select id="category-select">
+                            <option value="Personal">Personal</option>
+                            <option value="Work">Work</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Urgent">Urgent</option>
+                        </select>
+                    </div>
+
+                    <!-- Date & Time picker -->
+                    <div class="input-group">
+                        <label for="due-date-input">Due Date & Time</label>
+                        <input type="datetime-local" id="due-date-input" required>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Categorized List Filter Navigation Tabs -->
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="All">All</button>
+                <button class="filter-tab" data-filter="Personal">Personal</button>
+                <button class="filter-tab" data-filter="Work">Work</button>
+                <button class="filter-tab" data-filter="Shopping">Shopping</button>
+                <button class="filter-tab" data-filter="Urgent">Urgent</button>
+            </div>
+
+            <!-- Tasks Listing Area -->
+            <div class="task-list-wrapper">
+                <ul class="task-list" id="task-list">
+                    <!-- Injected by script.js dynamically -->
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
